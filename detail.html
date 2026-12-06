@@ -1,0 +1,269 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Berry Café | Details</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar md:navbar-expand bg-1 fg-2">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                Berry Café 🍓
+            </a>
+
+            <button class="btn-icon navbar-toggler" type="button"
+                data-bs-toggle="drawer"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"
+                    aria-hidden="true"></span>
+            </button>
+
+            <dialog class="drawer drawer-end" tabindex="-1"
+                id="navbarNav" aria-labelledby="navbarNavLabel">
+
+                <div class="drawer-header">
+                    <span class="drawer-title"
+                        id="navbarNavLabel">Menu</span>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="drawer"
+                        aria-label="Close"></button>
+                </div>
+
+                <div class="drawer-body">
+                    <div class="nav nav-pills navbar-nav">
+
+                        <a class="nav-link"
+                            href="index.html">Home</a>
+
+                        <a class="nav-link active"
+                            aria-current="page"
+                            href="detail.html">Details</a>
+
+                        <a class="nav-link"
+                            href="contact.html">Contact</a>
+
+                    </div>
+                </div>
+
+            </dialog>
+
+            <div class="nav-actions">
+
+                <button type="button"
+                    class="btn-solid theme-primary"
+                    id="themeToggle"
+                    aria-pressed="false">
+                    Dark Mode
+                </button>
+
+                <span class="saved-badge" aria-live="polite">
+                    Saved: <span id="savedCount">0</span>
+                </span>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <a href="index.html#menu">← Back to Menu</a>
+
+        <h1 class="mt-4" id="detailTitle">
+            Explore Our Menu
+        </h1>
+
+        <p class="lead" id="detailLead">
+            Discover more about our berry-inspired drinks and desserts.
+        </p>
+
+        <section id="detailDirectory">
+
+            <div class="row g-5 mt-4">
+
+                <div class="col-12 md:col-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <h2>🍓 Strawberry Collection</h2>
+
+                            <div id="strawberryList"></div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 md:col-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+
+                            <h2>🫐 Blueberry Collection</h2>
+
+                            <div id="blueberryList"></div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div id="productDetail" class="d-none">
+
+            <p>
+                <a href="detail.html">← All Product Details</a>
+            </p>
+
+            <div class="row g-5">
+
+                <section class="col-12 md:col-8">
+
+                    <img src="images/strawberry-milk.jpg"
+                        id="detailImage"
+                        class="w-100 ratio-4x3 object-fit-cover rounded-5"
+                        alt="A glass of pink strawberry milk">
+
+                    <h2 class="mt-4">Overview</h2>
+
+                    <p id="detailDescription"></p>
+
+                    <h2 class="mt-5">Why Berry Café?</h2>
+
+                    <ul>
+                        <li>Strawberry and blueberry inspired flavors.</li>
+                        <li>A selection of drinks and desserts.</li>
+                        <li>Perfect for a relaxing afternoon break.</li>
+                    </ul>
+
+                    <h2 class="mt-5">Frequently Asked Questions</h2>
+
+                    <div class="accordion">
+
+                        <details class="accordion-item">
+                            <summary class="accordion-header">
+                                What ingredients are included?
+                            </summary>
+
+                            <div class="accordion-body">
+                                <p id="faqIngredients"></p>
+                            </div>
+                        </details>
+
+                        <details class="accordion-item">
+                            <summary class="accordion-header">
+                                How can I check for allergens?
+                            </summary>
+
+                            <div class="accordion-body">
+                                Please contact us for more information
+                                about ingredients and allergens.
+                            </div>
+                        </details>
+
+                        <details class="accordion-item">
+                            <summary class="accordion-header">
+                                Where can I find more menu items?
+                            </summary>
+
+                            <div class="accordion-body">
+                                Visit our
+                                <a href="index.html#menu">menu</a>
+                                to explore more drinks and desserts.
+                            </div>
+                        </details>
+
+                    </div>
+
+                </section>
+
+                <aside class="col-12 md:col-4">
+
+                    <div class="card">
+                        <div class="card-body">
+
+                            <h2>Product Information</h2>
+
+                            <dl>
+                                <dt>Category</dt>
+                                <dd id="detailCategory"></dd>
+
+                                <dt>Price</dt>
+                                <dd id="detailPrice"></dd>
+
+                                <dt>Ingredients</dt>
+                                <dd id="detailIngredients"></dd>
+                            </dl>
+
+                            <h3>Explore Our Menu</h3>
+
+                            <div class="detail-grid">
+
+                                <div class="detail-grid-item">
+                                    🍓
+                                    <p>Strawberry</p>
+                                </div>
+
+                                <div class="detail-grid-item">
+                                    🫐
+                                    <p>Blueberry</p>
+                                </div>
+
+                                <div class="detail-grid-item">
+                                    🥤
+                                    <p>Drinks</p>
+                                </div>
+
+                                <div class="detail-grid-item">
+                                    🍰
+                                    <p>Desserts</p>
+                                </div>
+
+                            </div>
+
+                            <a href="contact.html"
+                                class="btn-solid theme-primary mt-4">
+                                Contact Us
+                            </a>
+
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer bg-1 p-4 mt-5">
+
+        <p>© 2026 Berry Café. Made with love.</p>
+
+        <a href="contact.html">Contact Us</a>
+
+    </footer>
+
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+</body>
+
+</html>
