@@ -1,4 +1,6 @@
 
+
+// Create a menu card
 function cardHTML(item) {
     return `
         <div class="col-12 md:col-6 lg:col-3">
@@ -49,6 +51,8 @@ function cardHTML(item) {
     `;
 }
 
+
+// Display all menu cards
 function renderCards() {
     const menu = document.querySelector("#menu");
 
@@ -63,6 +67,7 @@ renderCards();
 const themeBtn = document.querySelector("#themeToggle");
 
 if (themeBtn) {
+    // Switch between light and dark mode
     themeBtn.addEventListener("click", () => {
         const root = document.documentElement;
 
@@ -87,6 +92,7 @@ const savedCount = document.querySelector("#savedCount");
 const menu = document.querySelector("#menu");
 
 if (menu && savedCount) {
+    // Save or unsave an item and update the counter
     menu.addEventListener("click", event => {
 
         const btn = event.target.closest(".save-btn");
@@ -111,6 +117,7 @@ if (menu && savedCount) {
 }
 
 
+// Create a product directory item
 function directoryHTML(item) {
     return `
         <div class="directory-item">
@@ -134,6 +141,7 @@ function directoryHTML(item) {
 }
 
 
+// Display the product directory
 function renderDirectory() {
     const strawberryList =
         document.querySelector("#strawberryList");
@@ -141,10 +149,12 @@ function renderDirectory() {
     const blueberryList =
         document.querySelector("#blueberryList");
 
+    // Find strawberry products
     const strawberries = items.filter(item =>
         item.title.includes("Strawberry")
     );
 
+    // Find blueberry products
     const blueberries = items.filter(item =>
         item.title.includes("Blueberry")
     );
@@ -157,6 +167,7 @@ function renderDirectory() {
 }
 
 
+// Display the selected product
 function renderDetail() {
     const detailTitle =
         document.querySelector("#detailTitle");
@@ -223,11 +234,12 @@ function renderDetail() {
 
 renderDetail();
 
-// Update the live message character counter
+
 const message = document.querySelector("#message");
 const charCount = document.querySelector("#charCount");
 
 if (message && charCount) {
+    // Count characters as the user types
     message.addEventListener("input", () => {
         charCount.textContent =
             message.value.length + " / 500 characters";
@@ -235,7 +247,6 @@ if (message && charCount) {
 }
 
 
-// Validate the contact form and show confirmation
 const contactForm = document.querySelector("#contactForm");
 
 if (contactForm) {
@@ -247,6 +258,7 @@ if (contactForm) {
     const confirmation =
         document.querySelector("#formConfirmation");
 
+    // Check form inputs and display a confirmation message
     contactForm.addEventListener("submit", event => {
 
         event.preventDefault();
@@ -297,6 +309,7 @@ if (contactForm) {
 
     for (const field of fields) {
 
+        // Remove the error when the input becomes valid
         field.addEventListener("input", () => {
 
             if (field.checkValidity()) {
@@ -310,7 +323,7 @@ if (contactForm) {
     }
 }
 
-// Update quantity and total price
+
 const decreaseBtn = document.querySelector("#decreaseBtn");
 const increaseBtn = document.querySelector("#increaseBtn");
 const quantity = document.querySelector("#quantity");
@@ -327,6 +340,7 @@ if (decreaseBtn && increaseBtn && quantity && totalPrice && detailPrice) {
 
         totalPrice.textContent = "$" + price.toFixed(2);
 
+        // Increase the quantity and update the total price
         increaseBtn.addEventListener("click", () => {
             count++;
 
@@ -336,6 +350,7 @@ if (decreaseBtn && increaseBtn && quantity && totalPrice && detailPrice) {
             decreaseBtn.disabled = false;
         });
 
+        // Decrease the quantity and update the total price
         decreaseBtn.addEventListener("click", () => {
             if (count > 1) {
                 count--;
