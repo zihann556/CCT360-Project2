@@ -309,3 +309,42 @@ if (contactForm) {
         });
     }
 }
+
+// Update quantity and total price
+const decreaseBtn = document.querySelector("#decreaseBtn");
+const increaseBtn = document.querySelector("#increaseBtn");
+const quantity = document.querySelector("#quantity");
+const totalPrice = document.querySelector("#totalPrice");
+const detailPrice = document.querySelector("#detailPrice");
+
+if (decreaseBtn && increaseBtn && quantity && totalPrice && detailPrice) {
+
+    let count = 1;
+
+    const price = Number(detailPrice.textContent.replace("$", ""));
+
+    if (price > 0) {
+
+        totalPrice.textContent = "$" + price.toFixed(2);
+
+        increaseBtn.addEventListener("click", () => {
+            count++;
+
+            quantity.textContent = count;
+            totalPrice.textContent = "$" + (price * count).toFixed(2);
+
+            decreaseBtn.disabled = false;
+        });
+
+        decreaseBtn.addEventListener("click", () => {
+            if (count > 1) {
+                count--;
+            }
+
+            quantity.textContent = count;
+            totalPrice.textContent = "$" + (price * count).toFixed(2);
+
+            decreaseBtn.disabled = count === 1;
+        });
+    }
+}

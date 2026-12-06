@@ -222,3 +222,31 @@ html[data-bs-theme="dark"] {
     text-align: right;
     margin-bottom: 0;
 }
+
+.quantity-section {
+    border-top: 1px solid var(--bs-border-color);
+    border-bottom: 1px solid var(--bs-border-color);
+    padding: 16px 0;
+    margin: 16px 0;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--berry-spacing);
+}
+
+.quantity-controls button {
+    width: 40px;
+    height: 40px;
+}
+
+#quantity {
+    min-width: 24px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#totalPrice {
+    color: var(--bs-primary-fg);
+}
