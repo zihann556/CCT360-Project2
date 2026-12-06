@@ -1,0 +1,41 @@
+
+:root {
+    --bs-bg-body: #fffaf7;
+    --bs-bg-1: #fbe9ef;
+
+    --bs-primary-base: #69416e;
+    --bs-primary-bg: #69416e;
+    --bs-primary-fg: #69416e;
+    --bs-primary-fg-emphasis: #472b4b;
+    --bs-primary-border: #69416e;
+    --bs-primary-focus-ring: #aa83b1;
+    --bs-primary-contrast: #ffffff;
+}
+
+.btn-solid.theme-primary {
+    --bs-theme-bg: #69416e;
+    --bs-theme-border: #69416e;
+    --bs-theme-contrast: #ffffff;
+}
+
+/* Menu card layout */
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    min-height: 3rem;
+}
+
+.item-price {
+    margin-top: auto;
+    font-weight: bold;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
